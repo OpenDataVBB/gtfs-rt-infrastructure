@@ -121,6 +121,11 @@
 		<p>Maintenance work will be performed from <time datetime="2026-10-30T12:30+01:00">2026-10-30 12:30</time> until <time datetime="2026-10-30T13:30+01:00">13:30</time>. The GTFS-RT feed may have no up-to-date data during this time.</p>
 	</figure>
 	<figure class="warning">
+		<figcaption>rate limit reduced to 7/m from 2026-11-02</figcaption>
+		<p>Due to excessive traffic, the rate limit will be reduced to 7 requests per minute <time datetime="2026-11-02T12:00+01:00">on 2026-11-02</time>. This should still allow you to fetch every 10 seconds.</p>
+		<p>To avoid exhausting the traffic budget <em>shared by all consumers</em>, please make sure to opt into <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression">compressed</a> data using <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding">the <code>Accept-Encoding</code> header</a>; <code>gzip</code> and <code>zstd</code> (<a href="https://en.wikipedia.org/wiki/Zstd">Zstandard</a>) are supported.</p>
+	</figure>
+	<figure class="warning">
 		<figcaption>limited data coverage</figcaption>
 		<p>Due to problems with the data source behind this feed, the feed has been lacking some data since <time datetime="2026-06-04T16:00+02:00">2026-06-04 16:00</time>. We currently don't have an estimation for when it will be available again.</p>
 	</figure>
