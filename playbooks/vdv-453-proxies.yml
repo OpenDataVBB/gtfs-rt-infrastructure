@@ -116,6 +116,11 @@
         path: /etc/swanctl/conf.d
         state: directory
       become: true
+    - name: make StrongSwan's logging less verbose
+      ansible.builtin.copy:
+        src: ../lib/strongswan-tweak-logging.conf
+        dest: /etc/swanctl/conf.d/tweak-logging.conf
+      become: true
     - name: configure site-to-site VPN using StrongSwan
       ansible.builtin.template:
         src: ../templates/strongswan-hacon-datendrehscheibe-cisco-asa.conf.j2
