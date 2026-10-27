@@ -5,7 +5,7 @@
     - name: install Node.js from NodeSource's repo
       role: geerlingguy.nodejs
       vars:
-        nodejs_version: '24.x'
+        nodejs_version: '26.x'
       become: true
 
     - name: install Prometheus blackbox exporter
