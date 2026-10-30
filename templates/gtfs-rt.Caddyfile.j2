@@ -48,11 +48,11 @@
 			header User-Agent OpenTripPlanner
 		}
 		respond @no_ua 403 {
-			body "Make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Aagent."
+			body "Make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Aagent. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
 			close
 		}
 		respond @generic_ua 403 {
-			body "You *seem to* have used the default user agent of your HTTP client of choice. If you send many requests, make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Agent."
+			body "You *seem to* have used the default user agent of your HTTP client of choice. If you send many requests, make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Agent. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
 			close
 		}
 
