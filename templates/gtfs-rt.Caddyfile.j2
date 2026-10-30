@@ -28,6 +28,11 @@
 		@no_ua {
 			expression {http.request.header.User-Agent} == ""
 		}
+		respond @no_ua 403 {
+			body "Make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Aagent. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
+			close
+		}
+
 		@generic_ua {
 			header User-Agent Boost.Beast/*
 			header User-Agent Go-http-client/*
@@ -42,14 +47,15 @@
 			header User-Agent Apache-HttpClient/*
 			header User-Agent axios/*
 			header User-Agent ureq/*
-			header User-Agent transitous.org
+			header User-Agent curl/*
+			header User-Agent Mozilla/5.0
 
 			# While `OpenTripPlanner` is more specific than those above, it doesn't tell us which OTP instance requests.
 			header User-Agent OpenTripPlanner
-		}
-		respond @no_ua 403 {
-			body "Make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Aagent. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
-			close
+			header User-Agent transitous.org
+
+			header User-Agent Uptime-Kuma/*
+			header User-Agent GTFS-RT-Collector/*
 		}
 		respond @generic_ua 403 {
 			body "You *seem to* have used the default user agent of your HTTP client of choice. If you send many requests, make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Agent. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
