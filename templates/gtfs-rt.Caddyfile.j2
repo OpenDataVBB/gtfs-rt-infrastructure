@@ -62,6 +62,45 @@
 			close
 		}
 
+		@project_specific_ua {
+			# project-specific but still unactionable (no domain, no email) User-Agents that also usually don't configure reverse DNS
+			header User-Agent papi-intake/*
+			header User-Agent isral-zza*
+			header User-Agent Brandenburg-RailBoard/*
+			header User-Agent RailBoard/*
+			header User-Agent gtfs-realtime-client
+			header User-Agent CommandCentre-GTFS-Realtime-Importer/*
+			header User-Agent Smart-Buckow-Home-Assistant/*
+			header User-Agent berlin-transit-ops/*
+			header User-Agent IntrovertMaps-rt/*
+			header User-Agent rewardtalk-bus/*
+			header User-Agent observatory-vbb/*
+			header User-Agent bvg-3d-radar/*
+			header User-Agent Familienboard-V10/*
+			header User-Agent private-vbb-bus810-monitor/*
+			header User-Agent sondersignal-transitous
+			header User-Agent osm-city-game/*
+			header User-Agent train-tracker/*
+			header User-Agent VBB-Scan-M1/*
+			header User-Agent TRAM-java/*
+			header User-Agent Bahn-Live/*
+			header User-Agent guos-opnv-private-monitor/*
+		}
+		respond @project_specific_ua 403 {
+			body "Your custom User-Agent header *seems to* contain neither contact details (e.g. project domain, code repository, email address) nor a software version. Please also make sure to set a reverse DNS entry for your IPs. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
+			close
+		}
+
+		@personal_dashboard_ua {
+			header User-Agent MagicMirror-MMM-BVGDepartures/*
+			header User-Agent MMM-Berlin-Transit
+			header User-Agent HomeAssistant/*
+		}
+		respond @personal_dashboard_ua 403 {
+			body "You *seem to* run a display (at home?) for displaying public transport data. It sends a very generic user agent. Please make sure it sends a User-Agent header containing contact details (e.g. project domain, code repository, email address). Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
+			close
+		}
+
 		uri strip_prefix /data
 
 		# todo: higher rate limit for authenticated clients
