@@ -5,7 +5,7 @@
 		"name": "be2c3frskfv9ce",
 		"namespace": "default",
 		"uid": "nsxHOzF5ipLN7ncGBB8Ji5yw5qU6R0wG7ixh4X5BzuUX",
-		"resourceVersion": "1786369429982020",
+		"resourceVersion": "1793363298140014",
 		"generation": 13,
 		"creationTimestamp": "2025-05-13T11:25:22Z",
 		"labels": {
@@ -15,11 +15,11 @@
 			"grafana.app/createdBy": "provisioning:",
 			"grafana.app/managedBy": "classic-file-provisioning",
 			"grafana.app/managerId": "default",
-			"grafana.app/sourceChecksum": "056c2efe49e25e3ad0bb23022fc12355",
+			"grafana.app/sourceChecksum": "67c1eb6e76ce5fc4cf9a330a38b37d1d",
 			"grafana.app/sourcePath": "/var/lib/grafana/dashboards/gtfs-rt.json",
-			"grafana.app/sourceTimestamp": "1786369424000",
+			"grafana.app/sourceTimestamp": "1793363293000",
 			"grafana.app/updatedBy": "access-policy:service",
-			"grafana.app/updatedTimestamp": "2026-08-10T13:43:49Z",
+			"grafana.app/updatedTimestamp": "2026-10-30T12:28:18Z",
 			"grafana.app/folder": ""
 		}
 	},
@@ -2973,7 +2973,29 @@
 								}
 							],
 							"queryOptions": {},
-							"transformations": []
+							"transformations": [
+								{
+									"group": "filterByValue",
+									"kind": "Transformation",
+									"spec": {
+										"options": {
+											"filters": [
+												{
+													"config": {
+														"id": "equal",
+														"options": {
+															"value": "1"
+														}
+													},
+													"fieldName": "Value"
+												}
+											],
+											"match": "any",
+											"type": "include"
+										}
+									}
+								}
+							]
 						}
 					},
 					"description": "",
@@ -2995,6 +3017,9 @@
 											"type": "auto"
 										},
 										"filterable": true,
+										"footer": {
+											"reducers": []
+										},
 										"inspect": false
 									},
 									"thresholds": {
@@ -3003,15 +3028,56 @@
 									},
 									"unit": "bool_on_off"
 								},
-								"overrides": []
+								"overrides": [
+									{
+										"matcher": {
+											"id": "byName",
+											"options": "Time",
+											"scope": "series"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom.viz",
+												"value": true
+											}
+										]
+									},
+									{
+										"matcher": {
+											"id": "byName",
+											"options": "job",
+											"scope": "series"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom.viz",
+												"value": true
+											}
+										]
+									},
+									{
+										"matcher": {
+											"id": "byName",
+											"options": "__name__",
+											"scope": "series"
+										},
+										"properties": [
+											{
+												"id": "custom.hideFrom.viz",
+												"value": true
+											}
+										]
+									}
+								]
 							},
 							"options": {
 								"cellHeight": "sm",
 								"enablePagination": false,
-								"showHeader": true
+								"showHeader": true,
+								"zebraStriping": false
 							}
 						},
-						"version": "13.0.2"
+						"version": "13.3.0"
 					}
 				}
 			},
