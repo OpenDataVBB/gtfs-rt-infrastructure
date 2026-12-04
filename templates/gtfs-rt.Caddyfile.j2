@@ -58,49 +58,43 @@
 			header User-Agent transitous.org
 
 			header User-Agent Uptime-Kuma/*
-			header User-Agent GTFS-RT-Collector/*
 		}
 		respond @generic_ua 403 {
 			body "You *seem to* have used the default user agent of your HTTP client of choice. If you send many requests, make sure to a) set a reverse DNS entry for your IPs and b) send a meaningful non-generic User-Agent. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
 			close
 		}
 
-		@project_specific_ua {
-			# project-specific but still unactionable (no domain, no email) User-Agents that also usually don't configure reverse DNS
-			header User-Agent papi-intake/*
-			header User-Agent isral-zza*
-			header User-Agent Brandenburg-RailBoard/*
-			header User-Agent RailBoard/*
-			header User-Agent gtfs-realtime-client
-			header User-Agent CommandCentre-GTFS-Realtime-Importer/*
-			header User-Agent Smart-Buckow-Home-Assistant/*
-			header User-Agent berlin-transit-ops/*
-			header User-Agent IntrovertMaps-rt/*
-			header User-Agent rewardtalk-bus/*
-			header User-Agent observatory-vbb/*
-			header User-Agent bvg-3d-radar/*
-			header User-Agent Familienboard-V10/*
-			header User-Agent private-vbb-bus810-monitor/*
-			header User-Agent sondersignal-transitous
-			header User-Agent osm-city-game/*
-			header User-Agent train-tracker/*
-			header User-Agent VBB-Scan-M1/*
-			header User-Agent TRAM-java/*
-			header User-Agent Bahn-Live/*
-			header User-Agent guos-opnv-private-monitor/*
-		}
-		respond @project_specific_ua 403 {
-			body "Your custom User-Agent header *seems to* contain neither contact details (e.g. project domain, code repository, email address) nor a software version. Please also make sure to set a reverse DNS entry for your IPs. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
-			close
-		}
+		# project-specific but still unactionable (no domain, no email) User-Agents that also usually don't configure reverse DNS
+		# Note: They may have contact details at the end of the UA, in this case we don't want to match/block, so we have to match the UA exhaustively.
+		@project_specific_ua <<CEL
+			header_regexp('User-Agent', r'^papi-intake/[\w.]+$')
+			|| header_regexp('User-Agent', r'^Brandenburg-RailBoard/[\w.]+$')
+			|| header_regexp('User-Agent', r'^RailBoard/[\w.]+$')
+			|| {header.User-Agent} == 'gtfs-realtime-client'
+			|| header_regexp('User-Agent', r'^CommandCentre-GTFS-Realtime-Importer/[\w.]+$')
+			|| header_regexp('User-Agent', r'^Smart-Buckow-Home-Assistant/[\w.]+$')
+			|| header_regexp('User-Agent', r'^berlin-transit-ops/[\w.]+$')
+			|| header_regexp('User-Agent', r'^IntrovertMaps-rt/[\w.]+$')
+			|| header_regexp('User-Agent', r'^rewardtalk-bus/[\w.]+$')
+			|| header_regexp('User-Agent', r'^observatory-vbb/[\w.]+$')
+			|| header_regexp('User-Agent', r'^GTFS-RT-Collector/[\w.]+$')
+			|| header_regexp('User-Agent', r'^bvg-3d-radar/[\w.]+$')
+			|| header_regexp('User-Agent', r'^Familienboard-V10/[\w.]+$')
+			|| header_regexp('User-Agent', r'^private-vbb-bus810-monitor/[\w.]+$')
+			|| {header.User-Agent} == 'sondersignal-transitous'
+			|| header_regexp('User-Agent', r'^osm-city-game/[\w.]+$')
+			|| header_regexp('User-Agent', r'^train-tracker/[\w.]+$')
+			|| header_regexp('User-Agent', r'^VBB-Scan-M1/[\w.]+$')
+			|| header_regexp('User-Agent', r'^TRAM-java/[\w.]+$')
+			|| header_regexp('User-Agent', r'^Bahn-Live/[\w.]+$')
+			|| header_regexp('User-Agent', r'^guos-opnv-private-monitor/[\w.]+$')
 
-		@personal_dashboard_ua {
-			header User-Agent MagicMirror-MMM-BVGDepartures/*
-			header User-Agent MMM-Berlin-Transit
-			header User-Agent HomeAssistant/*
-		}
-		respond @personal_dashboard_ua 403 {
-			body "You *seem to* run a display (at home?) for displaying public transport data. It sends a very generic user agent. Please make sure it sends a User-Agent header containing contact details (e.g. project domain, code repository, email address). Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
+			|| header_regexp('User-Agent', r'^MagicMirror-MMM-BVGDepartures/[\w.]+$')
+			|| {header.User-Agent} == 'MMM-Berlin-Transit'
+			|| header_regexp('User-Agent', r'^HomeAssistant/[\w.] aiohttp/[\w.] Python/[\w.]+$')
+		CEL
+		respond @project_specific_ua 403 {
+			body "Your custom User-Agent header *seems to* lack contact details (e.g. project domain, public code repository, email address) or a software version. Please also make sure to set a reverse DNS entry for your IPs. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
 			close
 		}
 
