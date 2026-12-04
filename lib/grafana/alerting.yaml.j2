@@ -8,6 +8,8 @@ contactPoints:
         settings:
           url: '{{ alerts_public_transport_slack_webhook }}'
         disableResolveMessage: false
+        # post updates to thread, once Grafana supports [1] alertmanager's (>=0.35) `post_updates_to_thread`
+        # [1] https://github.com/grafana/grafana/issues/93047#issuecomment-6927948825
 
 muteTimes:
   - orgId: 1
