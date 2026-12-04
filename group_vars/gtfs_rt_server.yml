@@ -36,3 +36,33 @@ gtfs_rt_metrics_service_log_level: info
 gtfs_rt_metrics_service_matching_time_buffer_before: 300
 # > Match GTFS-RT entities with Schedule trip instances that will be (or are) active later than now, in seconds.
 gtfs_rt_metrics_service_matching_time_buffer_after: 600
+
+# Project-specific but still unactionable (no domain, no email) User-Agents that also usually don't configure reverse DNS
+# Note: They may have contact details at the end of the UA, in this case we don't want to match/block, so we have to match the UA exhaustively.
+blocked_project_specific_user_agents_cel: |
+  header_regexp('User-Agent', r'^papi-intake/[\w.]+$')
+  || header_regexp('User-Agent', r'^Brandenburg-RailBoard/[\w.]+$')
+  || header_regexp('User-Agent', r'^RailBoard/[\w.]+$')
+  || {header.User-Agent} == 'gtfs-realtime-client'
+  || header_regexp('User-Agent', r'^CommandCentre-GTFS-Realtime-Importer/[\w.]+$')
+  || header_regexp('User-Agent', r'^Smart-Buckow-Home-Assistant/[\w.]+$')
+  || header_regexp('User-Agent', r'^berlin-transit-ops/[\w.]+$')
+  || header_regexp('User-Agent', r'^IntrovertMaps-rt/[\w.]+$')
+  || header_regexp('User-Agent', r'^rewardtalk-bus/[\w.]+$')
+  || header_regexp('User-Agent', r'^observatory-vbb/[\w.]+$')
+  || header_regexp('User-Agent', r'^GTFS-RT-Collector/[\w.]+$')
+  || header_regexp('User-Agent', r'^bvg-3d-radar/[\w.]+$')
+  || header_regexp('User-Agent', r'^Familienboard-V10/[\w.]+$')
+  || header_regexp('User-Agent', r'^private-vbb-bus810-monitor/[\w.]+$')
+  || {header.User-Agent} == 'sondersignal-transitous'
+  || header_regexp('User-Agent', r'^osm-city-game/[\w.]+$')
+  || header_regexp('User-Agent', r'^train-tracker/[\w.]+$')
+  || header_regexp('User-Agent', r'^VBB-Scan-M1/[\w.]+$')
+  || header_regexp('User-Agent', r'^TRAM-java/[\w.]+$')
+  || header_regexp('User-Agent', r'^Bahn-Live/[\w.]+$')
+  || header_regexp('User-Agent', r'^guos-opnv-private-monitor/[\w.]+$')
+  || {header.User-Agent} == 'connwerk-gtfs-client'
+
+  || header_regexp('User-Agent', r'^MagicMirror-MMM-BVGDepartures/[\w.]+$')
+  || {header.User-Agent} == 'MMM-Berlin-Transit'
+  || header_regexp('User-Agent', r'^HomeAssistant/[\w.] aiohttp/[\w.] Python/[\w.]+$')
