@@ -65,8 +65,8 @@
 		}
 
 		@project_specific_ua <<CEL
-			{{ blocked_project_specific_user_agents_cel }}
-		CEL
+{{ blocked_project_specific_user_agents_cel }}
+CEL
 		respond @project_specific_ua 403 {
 			body "Your custom User-Agent header *seems to* lack contact details (e.g. project domain, public code repository, email address) or a software version. Please also make sure to set a reverse DNS entry for your IPs. Also, if not the case already, please opt into compression (https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression) via `Accept-Encoding`."
 			close
