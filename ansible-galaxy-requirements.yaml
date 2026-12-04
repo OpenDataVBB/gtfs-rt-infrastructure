@@ -1,12 +1,12 @@
 ---
 collections:
 - name: prometheus.prometheus
-  version: '0.30.2'
+  version: '0.31.0'
 - name: grafana.grafana
-  version: '6.1.0'
+  version: '6.2.0'
 roles:
 - src: geerlingguy.security
-  version: '3.0.2'
+  version: '3.1.0'
 - name: githubixx.ansible_role_wireguard
   src: https://github.com/githubixx/ansible-role-wireguard.git
   version: '19.2.0'
@@ -18,6 +18,6 @@ roles:
 - src: caddy_ansible.caddy_ansible
   version: v3.3.0
 - src: geerlingguy.postgresql
-  version: '4.2.0'
+  version: '4.3.0'
 - src: https://github.com/andrewrothstein/ansible-duckdb.git
-  version: '3cf0fb9' # uses DuckDB >=1.5.6
+  version: '5dca91d' # uses DuckDB 2.0.1
