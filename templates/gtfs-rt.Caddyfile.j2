@@ -128,9 +128,8 @@
 	log {
 		format filter {
 			fields {
-				# > Strip 64 bits and you've identified a LAN subnet, not a user. Strip another 16 on top of that and y>
-				# https://stackoverflow.com/a/6098698/1072129
-				# > The IP-masking feature […] sets the last octet of IPv4 user IP addresses and the last 80 bits of IP>
+				# > Strip 64 bits and you've identified a LAN subnet, not a user. Strip another 16 on top of that and you've identified a small organisation, i.e. a customer of an ISP, e.g. company/branch office with several subnets. Strip the next 24 off an you've basically identified an ISP or really big organisation only.
+				# > The IP-masking feature in Universal Analytics sets the last octet of IPv4 user IP addresses and the last 80 bits of IPv6 addresses to zeros […].
 				# https://web.archive.org/web/20250321012321/https://support.google.com/analytics/answer/2763052?hl=en
 				client_ip_masked ip_mask 24 48 # keep bits: 18 with IPv4, 48 with IPv6
 

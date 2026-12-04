@@ -84,7 +84,7 @@
         name:
           - strongswan
           - strongswan-swanctl
-        # state: present
+        state: present
       become: true
     - name: assign VPN-internal IP address to network interface
       ansible.builtin.template:

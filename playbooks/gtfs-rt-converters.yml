@@ -147,7 +147,6 @@
         # default is `0.0.0.0:9121`
         redis_exporter_web_listen_address: 'localhost:9121'
 
-    # todo: as of 2025-07-18 it doesn't work with Ubuntu 25
     - name: install & configure Grafana
       role: grafana.grafana.grafana
       vars:
