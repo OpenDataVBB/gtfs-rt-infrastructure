@@ -68,6 +68,10 @@
               # https://caddyserver.com/docs/metrics
               - targets:
                 - '{{ gtfs_rt_server_address }}:{{ gtfs_rt_server_caddy_metrics_server_port }}'
+          - job_name: prometheus-ipsec-exporter
+            scrape_interval: 5s
+            static_configs:
+              - targets: ['{{ vdv_453_nats_adapter_address }}:{{ prometheus_ipsec_exporter_port }}']
           - job_name: prometheus-nats-exporter
             scrape_interval: 5s
             static_configs:

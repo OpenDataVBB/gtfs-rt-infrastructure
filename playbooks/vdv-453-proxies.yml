@@ -138,6 +138,41 @@
       ansible.builtin.shell: |
         ping -w3 -c1 -q "{{ vdv_453_api_host }}"
 
+    - name: install Prometheus IPSec/VICI exporter
+      block:
+      - name: download archive
+        ansible.builtin.get_url:
+          url: '{{ prometheus_ipsec_exporter_url }}'
+          dest: /tmp/ipsec-prometheus-exporter-linux-amd64.tar.gz
+      - name: extract binary from archive to tmp path
+        ansible.builtin.shell: |
+          tar -xzf /tmp/ipsec-prometheus-exporter-linux-amd64.tar.gz -C /tmp -- ./ipsec-prometheus-exporter
+      - name: copy binary to final path and make executable
+        ansible.builtin.copy:
+          src: /tmp/ipsec-prometheus-exporter
+          remote_src: true
+          dest: /usr/local/bin/prometheus-ipsec-exporter
+          owner: root
+          group: root
+          mode: '+x'
+        become: true
+    - name: put systemd prometheus-ipsec-exporter.service unit file
+      ansible.builtin.template:
+        src: '../templates/prometheus-ipsec-exporter.service.j2'
+        dest: /etc/systemd/system/prometheus-ipsec-exporter.service
+      become: true
+    # todo: use `ansible.builtin.template`'s `validate` option instead!
+    - name: validate prometheus-ipsec-exporter.service
+      ansible.builtin.shell: |
+        systemd-analyze verify /etc/systemd/system/prometheus-ipsec-exporter.service
+    - name: systemd daemon-reload, enable & restart systemd prometheus-ipsec-exporter.service
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+        enabled: true
+        state: restarted
+        name: prometheus-ipsec-exporter
+      become: true
+
     - name: install Redis
       package:
         name:

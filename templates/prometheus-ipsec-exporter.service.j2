@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+
+[Unit]
+After=syslog.target network.target strongswan.service
+
+[Service]
+# todo: what if there are >1 .wireguard_addresses?
+ExecStart=/usr/local/bin/prometheus-ipsec-exporter -server-host '{{ wireguard_addresses.0.split('/')[0] }}' -server-port '{{ prometheus_ipsec_exporter_port }}' -vici-network unix -vici-address /var/run/charon.vici
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

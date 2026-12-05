@@ -24,3 +24,7 @@ vdv_453_nats_adapter_subscription_ttl: 43200 # 12 hours
 
 vpn_service_restart_interval_seconds: 43260 # 12 hours + 1 minute
 vpn_service_restart_interval_randomization_seconds: '{{ 60 }}' # 1 minute
+
+# todo: keep up-to-date, e.g. using renovate bot
+prometheus_ipsec_exporter_version: 'v1.11.1'
+prometheus_ipsec_exporter_url: 'https://github.com/torilabs/ipsec-prometheus-exporter/releases/download/{{ prometheus_ipsec_exporter_version }}/ipsec-prometheus-exporter-linux-amd64.tar.gz'

@@ -24,6 +24,7 @@ nats_consuming_gtfs_rt_server_metrics_server_port: 9092
 gtfs_rt_metrics_service_port: 9094
 gtfs_rt_server_caddy_metrics_server_port: 9019
 
+prometheus_ipsec_exporter_port: 9079
 prometheus_node_exporter_port: 9100
 prometheus_blackbox_exporter_port: 9115
 prometheus_systemd_exporter_port: 9558
