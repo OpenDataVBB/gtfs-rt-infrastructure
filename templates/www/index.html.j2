@@ -122,6 +122,10 @@
 		<p>Please make sure to opt into <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression">compressed</a> feed data using <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding">the <code>Accept-Encoding</code> header</a>, prefarably with <code>gzip</code> or <code>zstd</code>.</p>
 	</figure>
 	<figure class="warning">
+		<figcaption>rate limit going to apply to whole IPv6 <code>/64</code> subnet</figcaption>
+		<p>For clients using IPv6, the rate limits are going to be applied to the whole <code>/64</code> <a href="https://en.wikipedia.org/wiki/Subnet">subnet</a> <time datetime="2026-12-14T12:00+01:00">from 2026-12-14</time>.</p>
+	</figure>
+	<figure class="warning">
 		<figcaption>limited data coverage</figcaption>
 		<p>Due to problems with the data source behind this feed, the feed has been lacking some data since <time datetime="2026-06-04T16:00+02:00">2026-06-04 16:00</time>. We currently don't have an estimation for when it will be available again.</p>
 	</figure>
