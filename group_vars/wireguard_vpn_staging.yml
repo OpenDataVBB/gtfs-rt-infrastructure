@@ -1,0 +1,4 @@
+# vbb_gtfs_rt_converter_staging is behind NAT.
+# > Because NAT and stateful firewalls keep track of "connections", if a peer behind NAT or a firewall wishes to receive incoming packets, he must keep the NAT/firewall mapping valid, by periodically sending keepalive packets. This is called persistent keepalives. When this option is enabled, a keepalive packet is sent to the server endpoint once every interval seconds. A sensible interval that works with a wide variety of firewalls is 25 seconds.
+# https://www.wireguard.com/quickstart/
+wireguard_persistent_keepalive: 25
